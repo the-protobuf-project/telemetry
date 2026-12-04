@@ -11,9 +11,6 @@ updates:
     labels:
       - dependencies
     groups:
-      go-dependencies:
-        patterns:
-          - "*"
       gomod-minor-and-patch:
         patterns:
           - "*"
@@ -44,9 +41,6 @@ updates:
     labels:
       - dependencies
     groups:
-      rust-dependencies:
-        patterns:
-          - "*"
       cargo-minor-and-patch:
         patterns:
           - "*"
@@ -62,9 +56,6 @@ updates:
     labels:
       - dependencies
     groups:
-      python-dependencies:
-        patterns:
-          - "*"
       pip-minor-and-patch:
         patterns:
           - "*"
@@ -80,9 +71,6 @@ updates:
     labels:
       - dependencies
     groups:
-      actions:
-        patterns:
-          - "*"
       github-actions-minor-and-patch:
         patterns:
           - "*"

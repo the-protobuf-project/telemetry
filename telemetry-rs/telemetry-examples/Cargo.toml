@@ -2,6 +2,7 @@
 name = "telemetry-examples"
 version.workspace = true
 edition.workspace = true
+license.workspace = true
 publish = false
 description = "Runnable demos for Telemetry — OTLP to localhost:6009 (gRPC)"
 

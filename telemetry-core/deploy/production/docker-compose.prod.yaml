@@ -2,7 +2,7 @@ name: telemetry-prod
 services:
   # Envoy Proxy - Single entry point with auth
   envoy:
-    image: envoyproxy/envoy:v1.31-latest
+    image: envoyproxy/envoy:v1.40-latest
     volumes:
       - ./envoy/envoy.yaml:/etc/envoy/envoy.yaml:ro
       - ./certs:/etc/envoy/certs:ro
@@ -27,7 +27,7 @@ services:
       - telemetry-network
 
   loki:
-    image: grafana/loki:3.2.1
+    image: grafana/loki:3.7.11
     command:
       - -config.file
       - /mnt/loki-config.yaml
@@ -48,7 +48,7 @@ services:
     restart: unless-stopped
 
   otelcol:
-    image: otel/opentelemetry-collector-contrib:0.114.0
+    image: otel/opentelemetry-collector-contrib:0.166.0
     deploy:
       resources:
         limits:
@@ -107,7 +107,7 @@ services:
     restart: unless-stopped
 
   alertmanager:
-    image: prom/alertmanager:v0.27.0
+    image: prom/alertmanager:v0.35.1
     command:
       - --config.file=/etc/alertmanager/alertmanager.yaml
       - --storage.path=/alertmanager

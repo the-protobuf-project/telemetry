@@ -6,6 +6,7 @@ build-backend = "hatchling.build"
 name = "telemetry-py"
 version = "1.4.0"
 description = "Unified observability framework with logging, metrics, and tracing"
+license = "Apache-2.0"
 readme = "README.md"
 requires-python = ">=3.12,<3.15"
 dependencies = [

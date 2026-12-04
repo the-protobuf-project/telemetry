@@ -3,7 +3,7 @@ module github.com/the-protobuf-project/telemetry/telemetry-go
 go 1.26.4
 
 require (
-	github.com/charmbracelet/log v1.0.0
+	github.com/charmbracelet/log v1.0.1
 	github.com/foxglove/mcap/go/mcap v1.10.0
 	github.com/grafana/pyroscope-go v1.5.0
 	github.com/knadh/koanf/parsers/json v1.0.1
@@ -13,7 +13,7 @@ require (
 	github.com/knadh/koanf/providers/file v1.2.1
 	github.com/knadh/koanf/v2 v2.4.1
 	github.com/prometheus/client_golang v1.25.0
-	github.com/the-protobuf-project/protokit v1.4.0
+	github.com/the-protobuf-project/protokit v1.4.3
 	github.com/the-protobuf-project/runtime-go/telemetry v0.0.0-20261110120118-5b2f32ef30d1
 	go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc v0.72.0
 	go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.72.0

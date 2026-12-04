@@ -41,6 +41,6 @@ tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 chrono = "0.4"
 colored = "3.1"
 figment = { version = "0.10", features = ["toml", "yaml", "json", "env"] }
-syn = { version = "2", features = ["full"] }
+syn = { version = "3", features = ["full"] }
 quote = "1"
 proc-macro2 = "1"

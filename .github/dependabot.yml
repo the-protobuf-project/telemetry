@@ -1,5 +1,6 @@
 ---
 version: 2
+# Dependabot PRs are not auto-merged; walle routes them to Infra & Devops and a person merges after CI is green.
 
 updates:
   - package-ecosystem: gomod
@@ -7,55 +8,114 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 10
+    labels:
+      - dependencies
     groups:
       go-dependencies:
         patterns:
           - "*"
+      gomod-minor-and-patch:
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
 
   - package-ecosystem: gomod
     directory: /telemetry-core/deploy/production/local-webhook
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    labels:
+      - dependencies
+    groups:
+      gomod-minor-and-patch:
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
 
   - package-ecosystem: cargo
     directory: /telemetry-rs
     schedule:
       interval: weekly
     open-pull-requests-limit: 10
+    labels:
+      - dependencies
     groups:
       rust-dependencies:
         patterns:
           - "*"
+      cargo-minor-and-patch:
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
 
   - package-ecosystem: pip
     directory: /telemetry-py
     schedule:
       interval: weekly
     open-pull-requests-limit: 10
+    labels:
+      - dependencies
     groups:
       python-dependencies:
         patterns:
           - "*"
+      pip-minor-and-patch:
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
 
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    labels:
+      - dependencies
     groups:
       actions:
         patterns:
           - "*"
+      github-actions-minor-and-patch:
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
 
   - package-ecosystem: docker-compose
     directory: /.devcontainer
     schedule:
-      interval: monthly
+      interval: weekly
     open-pull-requests-limit: 5
+    labels:
+      - dependencies
+    groups:
+      docker-compose-minor-and-patch:
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
 
   - package-ecosystem: docker-compose
     directory: /telemetry-core/deploy/production
     schedule:
-      interval: monthly
+      interval: weekly
     open-pull-requests-limit: 5
+    labels:
+      - dependencies
+    groups:
+      docker-compose-minor-and-patch:
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch

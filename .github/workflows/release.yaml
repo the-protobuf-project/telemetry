@@ -74,13 +74,13 @@ jobs:
       GO_MODULE: github.com/${{ github.repository }}/telemetry-go
     steps:
       - name: Check out code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
           ref: ${{ needs.version.outputs.tag }}
 
       - name: Set up Go
-        uses: actions/setup-go@v6
+        uses: actions/setup-go@v7
         with:
           go-version-file: telemetry-go/go.mod
 
@@ -116,15 +116,15 @@ jobs:
     needs: version
     steps:
       - name: Check out code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
           python-version: '3.12'
 
       - name: Set up just
-        uses: extractions/setup-just@v3
+        uses: extractions/setup-just@v4
 
       - name: Stamp the release version
         run: just set-version "${{ needs.version.outputs.version }}"
@@ -136,7 +136,7 @@ jobs:
           python -m build
 
       - name: Upload distribution artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: python-dist
           path: telemetry-py/dist/*
@@ -150,7 +150,7 @@ jobs:
     needs: version
     steps:
       - name: Check out code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Set up Node
         uses: actions/setup-node@v6
@@ -160,7 +160,7 @@ jobs:
           cache-dependency-path: telemetry-ts/package-lock.json
 
       - name: Set up just
-        uses: extractions/setup-just@v3
+        uses: extractions/setup-just@v4
 
       - name: Stamp the release version
         run: just set-version "${{ needs.version.outputs.version }}"
@@ -176,7 +176,7 @@ jobs:
           npm pack --pack-destination dist-pack
 
       - name: Upload package artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ts-dist
           path: telemetry-ts/dist-pack/*.tgz
@@ -209,10 +209,10 @@ jobs:
     needs: version
     steps:
       - name: Check out code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Set up just
-        uses: extractions/setup-just@v3
+        uses: extractions/setup-just@v4
 
       - name: Stamp the release version
         run: just set-version "${{ needs.version.outputs.version }}"
@@ -225,7 +225,7 @@ jobs:
         run: cargo package -p telemetry-derive -p telemetry-rs --no-verify --allow-dirty
 
       - name: Upload crate artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: rust-dist
           path: telemetry-rs/target/package/*.crate
@@ -239,16 +239,16 @@ jobs:
       packages: write
     steps:
       - name: Check out code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Set up QEMU
-        uses: docker/setup-qemu-action@v3
+        uses: docker/setup-qemu-action@v4
 
       - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
+        uses: docker/setup-buildx-action@v4
 
       - name: Log in to GitHub Container Registry
-        uses: docker/login-action@v3
+        uses: docker/login-action@v4
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
@@ -268,7 +268,7 @@ jobs:
           } >> "$GITHUB_OUTPUT"
 
       - name: Build and push multi-arch image
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         env:
           # release_ruleset downloads every artifact in the run, and this
           # build record artifact fails to download there.
@@ -288,7 +288,7 @@ jobs:
     needs: [version, release-go, release-cpp, build-python, package-rust, package-ts]
     steps:
       - name: Download distributions
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           pattern: '*-dist'
           path: artifacts
@@ -296,7 +296,7 @@ jobs:
       # release_ruleset keeps the C++ archive's provenance as a run artifact;
       # the BCR entry's attestations.json points at it on the release.
       - name: Download the C++ archive attestation
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: attestations
           path: artifacts/attestations

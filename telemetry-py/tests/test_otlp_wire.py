@@ -41,7 +41,7 @@ def logs():
     exporter = InMemoryLogRecordExporter()
     provider = LoggerProvider(resource=RESOURCE)
     provider.add_log_record_processor(SimpleLogRecordProcessor(exporter))
-    logger = provider.get_logger("wire.test", "2.0")
+    logger = provider.get_logger("wire.test", version="2.0")
     for i in range(3):
         logger.emit(
             body=f"message {i}",

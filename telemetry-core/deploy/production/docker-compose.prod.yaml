@@ -125,7 +125,7 @@ services:
     restart: unless-stopped
 
   pyroscope:
-    image: grafana/pyroscope:1.10.0
+    image: grafana/pyroscope:2.4.4
     volumes:
       - pyroscope-data:/data
     environment:

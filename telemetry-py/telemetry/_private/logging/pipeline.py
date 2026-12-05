@@ -219,7 +219,7 @@ class LogPipeline(LogRecordProcessor):
                 self._room.wait(0.05)
             return not self._pending
 
-    def shutdown(self) -> None:
+    def shutdown(self, timeout_millis: float = 30_000) -> None:
         if self._closed:
             return
         self.force_flush()

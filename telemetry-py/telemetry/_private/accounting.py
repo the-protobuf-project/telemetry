@@ -201,7 +201,7 @@ class AccountedLogProcessor(LogRecordProcessor):
         self._counters.add_emitted()
         self._inner.on_emit(log_record)
 
-    def shutdown(self) -> None:
+    def shutdown(self, timeout_millis: float = 30_000) -> None:
         self._gate.closed = True
         self._inner.shutdown()
 
@@ -242,7 +242,7 @@ class ShardedLogProcessor(LogRecordProcessor):
     def on_emit(self, log_record) -> None:
         self._shards[next(self._next) % len(self._shards)].on_emit(log_record)
 
-    def shutdown(self) -> None:
+    def shutdown(self, timeout_millis: float = 30_000) -> None:
         for p in self._shards:
             p.shutdown()
 

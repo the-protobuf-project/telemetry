@@ -135,7 +135,7 @@ services:
     restart: unless-stopped
 
   grafana:
-    image: grafana/grafana-enterprise:12.3.2
+    image: grafana/grafana-enterprise:13.3.2
     volumes:
       - ./config/grafana-datasources.yaml:/etc/grafana/provisioning/datasources/datasources.yaml:ro
       - ./config/grafana-dashboards.yaml:/etc/grafana/provisioning/dashboards/dashboards.yaml:ro

@@ -48,7 +48,7 @@ services:
     restart: unless-stopped
 
   otelcol:
-    image: otel/opentelemetry-collector-contrib:0.166.0
+    image: otel/opentelemetry-collector-contrib:0.167.0
     deploy:
       resources:
         limits:
@@ -86,7 +86,7 @@ services:
     restart: unless-stopped
 
   prometheus:
-    image: prom/prometheus:v3.16.0
+    image: prom/prometheus:v3.17.0
     command:
       - --config.file=/etc/prometheus.yaml
       - --web.enable-remote-write-receiver
@@ -125,7 +125,7 @@ services:
     restart: unless-stopped
 
   pyroscope:
-    image: grafana/pyroscope:2.4.4
+    image: grafana/pyroscope:2.5.1
     volumes:
       - pyroscope-data:/data
     environment:

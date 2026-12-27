@@ -85,18 +85,9 @@ See **`telemetry-examples/README.md`** for collector config on port **6009**.
 
 ### Override Priority (Lowest to Highest)
 
-```mermaid
-flowchart TB
-    subgraph Priority["Configuration Override Priority"]
-        direction TB
-        D["1. Defaults<br/>(lowest priority)"]
-        C["2. Config File<br/>(telemetry.toml / telemetry.yaml / telemetry.json)"]
-        E["3. Environment Variables<br/>(TELEMETRY_*)"]
-        B["4. Code-based<br/>(builder methods - highest priority)"]
+<p align="center"><img src="../docs/assets/config-priority.svg" alt="Configuration is overridden in four steps, lowest to highest: defaults, then the config file, then TELEMETRY_* environment variables, then builder methods in code." width="900"></p>
 
-        D --> C --> E --> B
-    end
-```
+The diagram shows the four configuration sources, lowest priority first.
 
 ### Config File (telemetry.toml)
 

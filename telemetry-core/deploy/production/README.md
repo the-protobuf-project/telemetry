@@ -15,46 +15,9 @@ Deploy the observability stack to AWS EC2, EKS, or run locally with Docker Compo
 
 ## Architecture
 
-```mermaid
-flowchart TB
-    Apps["Your Applications"]
+<p align="center"><img src="../../../docs/assets/production-architecture.svg" alt="Applications send OTLP to otel.yourdomain.com, and browsers reach Grafana at telemetry.yourdomain.com; both go through Envoy, which passes OTLP to the OTEL Collector (bearer token) and dashboards to Grafana (username and password); the collector writes Loki, Tempo, Prometheus and Pyroscope, and Grafana reads them." width="900"></p>
 
-    subgraph External["External Access"]
-        OTEL_EP["otel.yourdomain.com:443<br/>(OTLP ingestion + auth)"]
-        GRAF_EP["telemetry.yourdomain.com:443<br/>(Grafana dashboard)"]
-    end
-
-    subgraph Envoy["Envoy Proxy"]
-        direction LR
-        TLS["TLS termination, routing, auth"]
-    end
-
-    subgraph Docker["Docker Network"]
-        subgraph Storage["Storage Backends"]
-            Loki["Loki<br/>Logs"]
-            Tempo["Tempo<br/>Traces"]
-            Prometheus["Prometheus<br/>Metrics"]
-            Pyroscope["Pyroscope<br/>Profiles"]
-        end
-
-        OTEL["OTEL Collector<br/>◄ Bearer Token Auth"]
-        Grafana["Grafana<br/>◄ Username/Password"]
-    end
-
-    Apps -->|"OTLP (traces, logs, metrics)"| External
-    OTEL_EP --> Envoy
-    GRAF_EP --> Envoy
-    Envoy --> OTEL
-    Envoy --> Grafana
-    OTEL --> Loki
-    OTEL --> Tempo
-    OTEL --> Prometheus
-    OTEL --> Pyroscope
-    Loki --> Grafana
-    Tempo --> Grafana
-    Prometheus --> Grafana
-    Pyroscope --> Grafana
-```
+The diagram shows Envoy fronting the collector and Grafana inside the Docker network.
 
 ## Deployment Options
 

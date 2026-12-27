@@ -132,45 +132,7 @@ func main() {
 
 Telemetry provides a unified observability stack built on OpenTelemetry standards:
 
-```mermaid
-graph TB
-    App[Your Application]
-    Telemetry[Telemetry SDK]
-
-    subgraph "Telemetry Components"
-        Logger[Logger]
-        Metrics[Metrics]
-        Tracer[Tracer]
-        Profiler[Profiler]
-        MCAP[MCAP Writer]
-    end
-
-    subgraph "Backends"
-        OTLP[OTLP Collector]
-        Loki[Loki]
-        Prometheus[Prometheus]
-        Tempo[Tempo]
-        Pyroscope[Pyroscope]
-        Foxglove[Foxglove Studio]
-    end
-
-    App --> Telemetry
-    Telemetry --> Logger
-    Telemetry --> Metrics
-    Telemetry --> Tracer
-    Telemetry --> Profiler
-    Telemetry --> MCAP
-
-    Logger --> OTLP
-    Metrics --> OTLP
-    Tracer --> OTLP
-    Profiler --> Pyroscope
-    MCAP --> Foxglove
-
-    OTLP --> Loki
-    OTLP --> Prometheus
-    OTLP --> Tempo
-```
+<p align="center"><img src="../docs/assets/go-architecture.svg" alt="The application uses the Telemetry SDK, whose logger, metrics and tracer send to the OTLP collector and on to Loki, Prometheus and Tempo, whose profiler sends to Pyroscope, and whose MCAP writer feeds Foxglove Studio." width="900"></p>
 
 ## Features
 
@@ -535,45 +497,9 @@ either way. With tracing off, the helpers still pass a caller's trace on.
 
 #### Distributed Tracing Flow
 
-```mermaid
-sequenceDiagram
-    participant Client
-    participant API Gateway
-    participant Auth Service
-    participant Order Service
-    participant Payment Service
-    participant Database
+<p align="center"><img src="../docs/assets/distributed-tracing.svg" alt="A POST /checkout from the client passes through the API gateway, the auth service, the order service and the payment service to the database, and every span carries the same trace_id, abc123." width="900"></p>
 
-    Client->>API Gateway: POST /checkout
-    activate API Gateway
-    Note over API Gateway: trace_id: abc123<br/>span: gateway
-
-    API Gateway->>Auth Service: Validate Token
-    activate Auth Service
-    Note over Auth Service: trace_id: abc123<br/>span: auth
-    Auth Service-->>API Gateway: Token Valid
-    deactivate Auth Service
-
-    API Gateway->>Order Service: Create Order
-    activate Order Service
-    Note over Order Service: trace_id: abc123<br/>span: create_order
-
-    Order Service->>Payment Service: Process Payment
-    activate Payment Service
-    Note over Payment Service: trace_id: abc123<br/>span: payment
-    Payment Service->>Database: Save Transaction
-    Database-->>Payment Service: Success
-    Payment Service-->>Order Service: Payment OK
-    deactivate Payment Service
-
-    Order Service->>Database: Save Order
-    Database-->>Order Service: Success
-    Order Service-->>API Gateway: Order Created
-    deactivate Order Service
-
-    API Gateway-->>Client: 200 OK
-    deactivate API Gateway
-```
+The diagram shows one checkout request crossing five services under a single trace id.
 
 ### Profiling
 
@@ -846,18 +772,9 @@ p, err := telemetry.New().
 
 ### Configuration Priority
 
-```mermaid
-flowchart TB
-    subgraph Priority["Configuration Override Priority"]
-        direction TB
-        D["1. Defaults<br/>(lowest priority)"]
-        C["2. Config File<br/>(telemetry.toml / telemetry.yaml / telemetry.json)"]
-        E["3. Environment Variables<br/>(TELEMETRY_*)"]
-        B["4. Code-based<br/>(builder methods - highest priority)"]
+<p align="center"><img src="../docs/assets/config-priority.svg" alt="Configuration is overridden in four steps, lowest to highest: defaults, then the config file, then TELEMETRY_* environment variables, then builder methods in code." width="900"></p>
 
-        D --> C --> E --> B
-    end
-```
+The diagram shows the four configuration sources, lowest priority first.
 
 ## Examples
 

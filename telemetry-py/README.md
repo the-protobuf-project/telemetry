@@ -90,12 +90,7 @@ That's it! No manual configuration needed.
 
 Configuration is loaded in priority order (lowest to highest):
 
-```mermaid
-flowchart LR
-    A[Defaults] --> B[telemetry.toml]
-    B --> C[.env / TELEMETRY_*]
-    C --> D[Builder methods]
-```
+<p align="center"><img src="../docs/assets/py-config.svg" alt="Python configuration is loaded in priority order, lowest to highest: defaults, telemetry.toml, .env or TELEMETRY_* variables, then builder methods." width="900"></p>
 
 ### Config File (`telemetry.toml`)
 

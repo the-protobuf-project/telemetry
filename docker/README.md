@@ -205,14 +205,7 @@ silicon), and its last release, v1.5.0, dates from 2022.
 
 All persistent data is stored under `/data`:
 
-```mermaid
-flowchart TD
-  D["/data"] --> L["loki/"]
-  D --> T["tempo/"]
-  D --> P["prometheus/"]
-  D --> G["grafana/"]
-  D --> A["alertmanager/"]
-```
+<p align="center"><img src="../docs/assets/data-volume.svg" alt="Everything persistent lives under /data, in one directory each for loki, tempo, prometheus, grafana and alertmanager." width="320"></p>
 
 ## Health Check
 
@@ -241,16 +234,6 @@ just image-dev        # build telemetry-stack:dev for `just stack-bench`
 
 ## Prometheus Flow
 
-```mermaid
-flowchart LR
-  HC["opentelemetry-stack /health_check.sh"] --> ORDER["Check order:<br/>grafana -> otelcol -> loki -> tempo -> prometheus -> alertmanager -> envoy"]
-  ORDER --> M1["thirdparty_opentelemetry_*_ready"]
-  ORDER --> M2["thirdparty_opentelemetry_stack_ready"]
-  ORDER --> M3["thirdparty_service_ready{service='opentelemetry',robot_id,fleet_id,region}"]
-  M1 --> PG["Pushgateway"]
-  M2 --> PG
-  M3 --> PG
-  PG --> PM["Prometheus scrape + keep-list filtering"]
-  PM --> LIVE["thirdparty_opentelemetry_stack_ready_live<br/>thirdparty_service_ready_live"]
-  LIVE --> G["Grafana dashboards and API queries"]
-```
+<p align="center"><img src="../docs/assets/health-flow.svg" alt="The stack's health script checks grafana, otelcol, loki, tempo, prometheus, alertmanager and envoy in that order and writes three metrics; they go to the Pushgateway, Prometheus scrapes and keep-list filters them into two live series, and Grafana reads those." width="900"></p>
+
+The diagram shows how the stack health check reaches Grafana as live metrics.

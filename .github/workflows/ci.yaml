@@ -175,7 +175,7 @@ jobs:
           key: ${{ runner.os }}-cargo-crosslang-${{ hashFiles('**/Cargo.lock') }}
 
       - name: Set up uv (Python hop)
-        uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e  # v6.8.0
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
 
       - name: Set up Bazel (C++ hop)
         uses: bazel-contrib/setup-bazel@f34d6a05eae3c24acab7fa54587492daeaeffdab  # 0.19.2

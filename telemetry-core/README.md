@@ -13,31 +13,9 @@ Logging, tracing, metrics, and profiling for Telemetry applications.
 
 ## Architecture
 
-```mermaid
-graph TB
-    App[Application with Telemetry SDK]
-    OTLP[OpenTelemetry Collector<br/>:4317 gRPC / :4318 HTTP]
+<p align="center"><img src="../docs/assets/core-architecture.svg" alt="An application with the Telemetry SDK sends OTLP to the OpenTelemetry Collector, which writes logs to Loki, traces to Tempo, metrics to Prometheus and profiles to Pyroscope; Grafana reads all four." width="900"></p>
 
-    subgraph "Storage Backends"
-        Loki[Loki<br/>Logs<br/>:3100]
-        Tempo[Tempo<br/>Traces<br/>:3200]
-        Prometheus[Prometheus<br/>Metrics<br/>:9090]
-        Pyroscope[Pyroscope<br/>Profiles<br/>:4040]
-    end
-
-    Grafana[Grafana<br/>Visualization<br/>:3000]
-
-    App --> OTLP
-    OTLP --> Loki
-    OTLP --> Tempo
-    OTLP --> Prometheus
-    OTLP --> Pyroscope
-
-    Loki --> Grafana
-    Tempo --> Grafana
-    Prometheus --> Grafana
-    Pyroscope --> Grafana
-```
+The diagram shows an application sending OTLP to the collector, which feeds four storage backends that Grafana reads.
 
 ## Quick Start (Development)
 

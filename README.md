@@ -79,58 +79,9 @@ costs.
 
 ## Architecture
 
-```mermaid
-graph TB
-    App[Your Application]
-    SDK[Telemetry SDK]
+<p align="center"><img src="docs/assets/architecture.svg" alt="The application sends logs, metrics, traces and profiles through the Telemetry SDK: logs, metrics and traces go through the OTLP collector to Loki, Prometheus and Tempo, profiles go to Pyroscope, all four reach Grafana, and logs, metrics and traces are also written to an MCAP file that Foxglove Studio opens." width="900"></p>
 
-    subgraph Signals["Telemetry Signals"]
-        Logs[Logs]
-        Metrics[Metrics]
-        Traces[Traces]
-        Profiles[Profiles]
-    end
-
-    subgraph Live["Live Pipeline (OTLP)"]
-        OTLP[OTLP Collector]
-        Loki[Loki]
-        Prometheus[Prometheus]
-        Tempo[Tempo]
-        Pyroscope[Pyroscope]
-    end
-
-    Grafana[Grafana Dashboards]
-
-    subgraph Offline["Offline Analysis"]
-        MCAP[(MCAP File)]
-        Foxglove[Foxglove Studio]
-    end
-
-    App --> SDK
-    SDK --> Logs
-    SDK --> Metrics
-    SDK --> Traces
-    SDK --> Profiles
-
-    Logs --> OTLP
-    Metrics --> OTLP
-    Traces --> OTLP
-    Profiles --> Pyroscope
-
-    OTLP --> Loki
-    OTLP --> Prometheus
-    OTLP --> Tempo
-
-    Loki --> Grafana
-    Prometheus --> Grafana
-    Tempo --> Grafana
-    Pyroscope --> Grafana
-
-    Logs --> MCAP
-    Metrics --> MCAP
-    Traces --> MCAP
-    MCAP --> Foxglove
-```
+The diagram shows how an application's signals reach Grafana live through OTLP, and an MCAP file offline.
 
 ## Language support
 
@@ -337,60 +288,10 @@ export TELEMETRY_LOGGING_MODULES_VISION_LEVEL=3
 
 ### Every signal, every language
 
-Each band is one signal an SDK supports, so a language's width is how much of
-the framework it covers and a signal's width is how many SDKs have it. The
-table below gives the API for each, and what is still missing.
+Each row is one SDK and each column is one signal; an empty cell is a signal
+that the SDK does not have. The table below gives the API for each, and what is still missing.
 
-```mermaid
----
-config:
-  sankey:
-    showValues: false
-    linkColor: source
-    nodeAlignment: justify
----
-sankey-beta
-
-Go,Traces,1
-Go,Metrics,1
-Go,Logs,1
-Go,Trace propagation,1
-Go,Baggage,1
-Go,Distributed logging,1
-Go,Profiles,1
-Go,MCAP,1
-Rust,Traces,1
-Rust,Metrics,1
-Rust,Logs,1
-Rust,Trace propagation,1
-Rust,Baggage,1
-Rust,Distributed logging,1
-Rust,Profiles,1
-Rust,MCAP,1
-Python,Traces,1
-Python,Metrics,1
-Python,Logs,1
-Python,Trace propagation,1
-Python,Baggage,1
-Python,Distributed logging,1
-Python,Profiles,1
-Python,MCAP,1
-C++,Traces,1
-C++,Metrics,1
-C++,Logs,1
-C++,Trace propagation,1
-C++,Baggage,1
-C++,Distributed logging,1
-C++,MCAP,1
-TypeScript,Traces,1
-TypeScript,Metrics,1
-TypeScript,Logs,1
-TypeScript,Trace propagation,1
-TypeScript,Baggage,1
-TypeScript,Distributed logging,1
-TypeScript,Profiles,1
-TypeScript,MCAP,1
-```
+<p align="center"><img src="docs/assets/signal-matrix.svg" alt="Go, Rust, Python and TypeScript support all eight signals; C++ supports seven, every one except profiles: traces, metrics, logs, trace propagation, baggage, distributed logging, profiles and MCAP." width="900"></p>
 
 | Signal | Go | Rust | Python | C++ | TypeScript |
 | ------ | -- | ---- | ------ | --- | ---------- |
@@ -420,17 +321,7 @@ A trace crosses a service boundary in three headers defined by the
 [W3C Trace Context](https://www.w3.org/TR/trace-context/) and
 [Baggage](https://www.w3.org/TR/baggage/) standards:
 
-```mermaid
-flowchart TB
-    subgraph TP["traceparent: 00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01"]
-        direction LR
-        V["00<br/>version"] --- T["4bf92f3577b34da6a3ce929d0e0e4736<br/>trace id, shared by every span"]
-        T --- P["00f067aa0ba902b7<br/>parent span id: the caller's span"]
-        P --- F["01<br/>flags: sampled"]
-    end
-    TS["tracestate<br/>vendor-specific data, passed through untouched"]
-    BG["baggage<br/>key=value pairs that travel with the request, e.g. tenant=acme"]
-```
+<p align="center"><img src="docs/assets/traceparent.svg" alt="A trace crosses a service boundary in three headers: traceparent (version, trace id, parent span id, flags), tracestate and baggage." width="900"></p>
 
 Every Telemetry SDK installs this propagator when it is built. The **caller
 injects** its span's context into the outgoing request's headers; the
